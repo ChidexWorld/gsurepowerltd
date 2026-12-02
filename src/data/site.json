@@ -1,0 +1,94 @@
+{
+  "name": "G-Sure Power Ltd",
+  "legalName": "G-SURE POWER LTD",
+  "tagline": "Electrical Installation Services",
+  "summary": "Electrical, power, security, safety and energy solutions from Onitsha, Anambra State, Nigeria.",
+  "url": "https://www.gsurepowerltd.com",
+  "locale": "en_NG",
+  "themeColor": "#0a0c0d",
+  "seo": {
+    "defaultImage": "/assets/images/og-image.jpg",
+    "defaultImageAlt": "G-Sure Power Ltd — electrical, solar, inverter, security, fire safety and energy services in Onitsha",
+    "googleSiteVerification": "",
+    "areaServed": [
+      "Onitsha",
+      "Anambra State",
+      "Nigeria"
+    ]
+  },
+  "email": "gsurepowerltd@gmail.com",
+  "whatsapp": "2348135733669",
+  "phones": [
+    {
+      "display": "0813 573 3669",
+      "tel": "+2348135733669"
+    },
+    {
+      "display": "0906 588 7642",
+      "tel": "+2349065887642"
+    },
+    {
+      "display": "0701 882 0480",
+      "tel": "+2347018820480"
+    }
+  ],
+  "address": {
+    "full": "Shop No. 3, Admin Block, Relief Market Extension, Opp. Okpoko Junction, Along Onitsha–Enugu Express Road, Onitsha, Anambra State, Nigeria.",
+    "street": "Shop No. 3, Admin Block, Relief Market Extension, Opp. Okpoko Junction, Along Onitsha–Enugu Express Road",
+    "locality": "Onitsha",
+    "region": "Anambra State",
+    "country": "NG",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Shop+No.+3%2C+Admin+Block%2C+Relief+Market+Extension%2C+Opp.+Okpoko+Junction%2C+Onitsha%2C+Anambra%2C+Nigeria"
+  },
+  "company": {
+    "rcNumber": "9619160",
+    "incorporated": "17 June 2026",
+    "type": "Private Company Limited by Shares",
+    "foundingDate": "2026-06-17"
+  },
+  "social": [
+    {
+      "network": "Facebook",
+      "handle": "G-sure power electrical installation service",
+      "url": "https://www.facebook.com/G-sure-power-electrical-installation-service"
+    },
+    {
+      "network": "TikTok",
+      "handle": "@surepower70",
+      "url": "https://www.tiktok.com/@surepower70"
+    },
+    {
+      "network": "Instagram",
+      "handle": "@gsurepower",
+      "url": "https://www.instagram.com/gsurepower"
+    }
+  ],
+  "nav": [
+    {
+      "id": "home",
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "id": "about",
+      "label": "About",
+      "href": "/about"
+    },
+    {
+      "id": "services",
+      "label": "Services",
+      "href": "/services"
+    },
+    {
+      "id": "projects",
+      "label": "Projects",
+      "href": "/projects"
+    },
+    {
+      "id": "contact",
+      "label": "Request a Service",
+      "href": "/contact",
+      "cta": true
+    }
+  ]
+}

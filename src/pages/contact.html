@@ -1,0 +1,112 @@
+---
+title: Contact G-Sure Power Ltd | Onitsha, Anambra State
+description: Call 0813 573 3669, WhatsApp or email G-Sure Power Ltd, or send a service enquiry. Relief Market Extension, Opp. Okpoko Junction, Onitsha, Anambra State.
+nav: contact
+breadcrumb: Contact
+schemaType: ContactPage
+scripts: form
+---
+
+<main>
+  <section class="page-hero">
+    <div class="container narrow">
+      <span class="eyebrow">Contact G-Sure Power</span>
+      <h1>Tell us what you need.</h1>
+      <p>
+        Call, WhatsApp, email or use the enquiry form. Include the service, location and a short description
+        of the requirement.
+      </p>
+    </div>
+  </section>
+  <section>
+    <div class="container contact-grid">
+      <div class="contact-card contact-primary">
+        <span class="kicker">Direct contact</span>
+        <h2>Let’s start with a conversation.</h2>
+        <div class="contact-list">
+          <div class="contact-item">
+            <span class="contact-icon">01</span>
+            <div><b>Phone</b>{{@phoneLinks}}</div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">02</span>
+            <div>
+              <b>WhatsApp</b>
+              <a href="https://wa.me/{{site.whatsapp}}" target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">03</span>
+            <div><b>Email</b><a href="mailto:{{site.email}}">{{site.email}}</a></div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">04</span>
+            <div><b>Address</b><span>{{site.address.full}}</span></div>
+          </div>
+        </div>
+        <a class="map-link" href="{{site.address.mapUrl}}" target="_blank" rel="noopener">
+          Open address in Google Maps ↗
+        </a>
+      </div>
+
+      <div class="contact-card">
+        <span class="kicker">Service enquiry</span>
+        <h2>Request a service</h2>
+        <p class="form-intro">Submit the details below and your enquiry will be sent to {{site.email}}.</p>
+        <div id="formStatus" aria-live="polite"></div>
+        <form id="contactForm" action="/api/contact" method="post" novalidate>
+          <div class="field">
+            <label for="name">Full name *</label>
+            <input id="name" name="name" required maxlength="120" autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="phone">Phone number *</label>
+            <input id="phone" name="phone" type="tel" required maxlength="40" autocomplete="tel" />
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" maxlength="160" autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="service">Service</label>
+            <select id="service" name="service">
+              <option value="">Select a service</option>
+              {{@serviceOptions}}
+              <option value="Other / Not sure">Other / Not sure</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="location">Project / service location</label>
+            <input
+              id="location"
+              name="location"
+              maxlength="200"
+              autocomplete="street-address"
+              placeholder="Town / area where the work is needed"
+            />
+          </div>
+          <div class="field full">
+            <label for="message">How can we help? *</label>
+            <textarea
+              id="message"
+              name="message"
+              required
+              maxlength="5000"
+              placeholder="Tell us what you need, where the work is located, and any useful details."
+            ></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input id="website" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="field full">
+            <button class="btn btn-primary submit-btn" type="submit">Send Enquiry <span>→</span></button>
+          </div>
+        </form>
+        <p class="fine">
+          If the online form is unavailable, please call or WhatsApp any of the numbers on this page.
+        </p>
+      </div>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,24 @@
+<a class="skip-link" href="#content">Skip to content</a>
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span>Electrical • Power • Security • Safety • Energy</span>
+    <a href="mailto:{{site.email}}">{{site.email}}</a>
+  </div>
+</div>
+<header class="nav">
+  <div class="container nav-inner">
+    <a class="brand brand-logo-only" href="/" aria-label="{{site.name}} home">
+      <img src="/assets/images/logo.webp" alt="{{site.name}} logo" width="52" height="52" />
+    </a>
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-label="Open navigation"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+    >
+      ☰
+    </button>
+    <nav class="menu" id="primary-nav" aria-label="Primary navigation">{{@navLinks}}</nav>
+  </div>
+</header>
