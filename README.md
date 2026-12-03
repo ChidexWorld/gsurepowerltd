@@ -79,8 +79,9 @@ npm run build      # outputs to dist/
 npm run dev:vercel # optional: Vercel's own local environment (asks you to log in to Vercel)
 ```
 
-To test the contact form locally, copy `.env.example` to `.env.local` and fill in the SMTP values.
-Use another port with `PORT=4000 npm run dev`.
+To test the contact form locally, copy `.env.example` to `.env.local` and configure either Resend or
+SMTP. Run `npm run dev:vercel` so the `/api/contact` serverless function is available locally. Use
+another port with `PORT=4000 npm run dev` for the static development server when the API is not needed.
 
 ## Deploying to Vercel
 
@@ -95,23 +96,31 @@ Or deploy from the terminal: `npx vercel` (preview) / `npx vercel --prod` (produ
 
 ### Contact form email
 
-The form posts to `/api/contact`, which sends the enquiry over SMTP. The customer's email address is set
-as *Reply-To*, so the company can reply to them directly.
+The form posts to `/api/contact`, which sends the enquiry through Resend when `RESEND_API_KEY` is set,
+or through SMTP otherwise. The customer's email address is set as *Reply-To*, so the company can reply
+to them directly.
+
+Resend is recommended for Vercel deployments. Create an API key at <https://resend.com/api-keys> and
+add it to the Vercel project's environment variables. For production sending, verify the domain in
+Resend and set `MAIL_FROM` to an address on that domain. Until a domain is verified, the default
+`onboarding@resend.dev` sender can only deliver to the email address used to create the Resend account.
 
 | Variable     | Example                   | Notes                                       |
 | ------------ | ------------------------- | ------------------------------------------- |
 | `CONTACT_TO` | `gsurepowerltd@gmail.com` | Inbox that receives enquiries               |
+| `RESEND_API_KEY` | `re_...`              | Resend API key; takes precedence over SMTP   |
+| `MAIL_FROM`  | `website@gsurepowerltd.com` | Optional sender; required for a verified Resend domain |
 | `SMTP_HOST`  | `smtp.gmail.com`          | `smtp.hostinger.com` for a Hostinger mailbox |
 | `SMTP_PORT`  | `465`                     | 465 (SSL) or 587 (STARTTLS)                 |
 | `SMTP_USER`  | `gsurepowerltd@gmail.com` | SMTP login                                  |
 | `SMTP_PASS`  | `xxxx xxxx xxxx xxxx`     | For Gmail, use an **App password**          |
-| `MAIL_FROM`  | *(optional)*              | Defaults to `SMTP_USER`                     |
+|             |                           | SMTP is used only when `RESEND_API_KEY` is not set |
 
 **Gmail:** turn on 2-Step Verification for the account, then create an App password at
 <https://myaccount.google.com/apppasswords> and use it as `SMTP_PASS`. Your normal password will not work.
 
-If these variables are missing, the form tells visitors to call or WhatsApp instead, and the Vercel function
-logs say which variables are not set.
+If `CONTACT_TO` and a complete Resend or SMTP configuration are missing, the form tells visitors to call
+or WhatsApp instead. Sending failures are logged by the Vercel function.
 
 ## What Vercel provides
 

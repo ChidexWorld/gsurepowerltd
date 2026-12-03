@@ -34,7 +34,7 @@
       if (!response.ok || data.ok === false) throw new Error(data.message || FALLBACK_ERROR);
 
       form.reset();
-      showStatus("Thank you. Your enquiry has been sent. G-Sure Power Ltd will contact you shortly.");
+      showStatus("Your message has been sent. Thank you for contacting G-Sure Power Ltd.");
     } catch (error) {
       showStatus(error instanceof TypeError ? FALLBACK_ERROR : error.message, true);
     } finally {

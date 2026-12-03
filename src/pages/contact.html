@@ -53,7 +53,6 @@ scripts: form
         <span class="kicker">Service enquiry</span>
         <h2>Request a service</h2>
         <p class="form-intro">Submit the details below and your enquiry will be sent to {{site.email}}.</p>
-        <div id="formStatus" aria-live="polite"></div>
         <form id="contactForm" action="/api/contact" method="post" novalidate>
           <div class="field">
             <label for="name">Full name *</label>
@@ -103,6 +102,7 @@ scripts: form
             <button class="btn btn-primary submit-btn" type="submit">Send Enquiry <span>→</span></button>
           </div>
         </form>
+        <div id="formStatus" role="status" aria-live="polite"></div>
         <p class="fine">
           If the online form is unavailable, please call or WhatsApp any of the numbers on this page.
         </p>
